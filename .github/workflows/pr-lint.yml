@@ -1,4 +1,4 @@
-name: CI PR Lint
+name: pr-lint
 
 on:
   pull_request:
