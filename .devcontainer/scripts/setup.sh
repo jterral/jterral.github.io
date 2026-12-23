@@ -19,8 +19,8 @@ mise install
 echo "eval \"\$(mise activate bash)\"" >> ~/.bashrc
 echo "🟢 Mise environment setup completed."
 
-# Configure Pre-commit
-mise precommit:configure
-echo "🟢 Pre-commit hooks configured."
+# Configure git hooks
+mise run pre-commit:install
+echo "🟢 Git hooks configured."
 
 echo "✅ Devcontainer setup script completed."

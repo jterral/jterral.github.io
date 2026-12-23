@@ -1,12 +1,22 @@
 min_version = "2025.12.10"
 
+[settings]
+# Required for the git:: task includes below
+experimental = true
+
 [env]
 PROJECT_NAME = "jterral.github.io"
 
 [tools]
-python = "3.13"
-pre-commit = "4.5.0"
 node = "25.2.1"
+prek = "0.6"
+
+[task_config]
+includes = [
+  ".mise-tasks",
+  "git::https://github.com/jterral/mise-tasks.git//tasks/pre-commit?ref=v5",
+  "git::https://github.com/jterral/mise-tasks.git//tasks/version?ref=v5",
+]
 
 [tasks.info]
 description = "Print project information"
