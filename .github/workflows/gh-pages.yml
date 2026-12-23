@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: gh-pages
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -21,20 +21,8 @@ jobs:
           path: .
           node-version: 24
 
-  versioning:
-    needs: build
-    runs-on: ubuntu-latest
-    outputs:
-      tag: ${{ steps.get_calver.outputs.tag }}
-      version: ${{ steps.get_calver.outputs.version }}
-    steps:
-      - id: get_calver
-        uses: jterral/calendar-versioning-action@v1
-        with:
-          tag-push: ${{ github.ref == 'refs/heads/main' && github.event_name == 'push' }}
-
   deploy:
-    needs: versioning
+    needs: build
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -43,3 +31,12 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  release:
+    needs: deploy
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    permissions:
+      contents: write
+    uses: jterral/github-workflows/.github/workflows/release.yml@v1
+    with:
+      versioning: calver
