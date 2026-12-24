@@ -1,9 +1,3 @@
-min_version = "2025.12.10"
-
-[settings]
-# Required for the git:: task includes below
-experimental = true
-
 [env]
 PROJECT_NAME = "jterral.github.io"
 
@@ -11,15 +5,12 @@ PROJECT_NAME = "jterral.github.io"
 node = "25.2.1"
 prek = "0.6"
 
+[settings]
+experimental = true
+
 [task_config]
 includes = [
-  ".mise-tasks",
   "git::https://github.com/jterral/mise-tasks.git//tasks/pre-commit?ref=v5",
   "git::https://github.com/jterral/mise-tasks.git//tasks/version?ref=v5",
+  ".mise-tasks",
 ]
-
-[tasks.info]
-description = "Print project information"
-run = '''
-echo "Project: $PROJECT_NAME"
-'''
