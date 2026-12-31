@@ -40,7 +40,7 @@ There is no test suite, linter script or type-check script. Validate a change wi
 - Formatting follows `.editorconfig`: UTF-8, LF, 2-space indentation, final newline.
 - Site content is written in English.
 - Keep client-side JavaScript minimal, and keep pages accessible (semantic HTML, keyboard navigation, light and dark themes, forced colors) and responsive.
-- Commits and pull request titles follow Conventional Commits with a scope, for example `fix(nav): ...`. Use `feat`, `fix` or `chore`.
+- Commits and pull request titles follow Conventional Commits with a scope, for example `fix(nav): ...`. Use `feat`, `fix`, `chore`, `docs` or `refactor`.
 - Pull request descriptions follow `.github/PULL_REQUEST_TEMPLATE.md`.
 - Never commit secrets or `.env` files.
 
