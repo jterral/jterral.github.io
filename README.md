@@ -46,6 +46,21 @@ All commands are run from the root of the project:
 3. Start the development server: `npm run dev`
 4. Open [http://localhost:4321](http://localhost:4321) in your browser
 
+## 🧰 Mise Tasks
+
+Tools and tasks are managed by [mise](https://mise.jdx.dev/). Git hook and versioning tasks are imported from [jterral/mise-tasks](https://github.com/jterral/mise-tasks); Astro tasks live in `.mise-tasks/`.
+
+```bash
+mise install                              # install node and prek
+mise tasks                                # list available tasks
+mise run astro:install                    # install dependencies
+mise run astro:dev                        # start the dev server
+mise run pre-commit:install               # install git hooks
+mise run pre-commit:run-all               # run all hooks
+mise run pre-commit:run-hook gitleaks     # run a single hook
+mise run version:calver                   # next CalVer version from git tags
+```
+
 ## 📚 Learn More
 
 - [Astro Documentation](https://docs.astro.build)
