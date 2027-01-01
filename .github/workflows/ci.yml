@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: pnpm/setup@v3 # pnpm and Node.js versions from devEngines in package.json
+      - uses: pnpm/setup@v3
         with:
           cache: true
           require-lockfile: true
