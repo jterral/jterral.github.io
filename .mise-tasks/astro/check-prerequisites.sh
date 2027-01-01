@@ -5,7 +5,7 @@
 
 set -euo pipefail
 
-if ! command -v npx &> /dev/null; then
-    echo "❌ npx is not installed"
+if ! command -v pnpm &> /dev/null; then
+    echo "❌ pnpm is not installed"
     exit 1
 fi

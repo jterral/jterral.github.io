@@ -5,15 +5,15 @@ Personal website of Jonathan (portfolio of apps and projects), built with [Astro
 ## Commands
 
 ```bash
-npm install        # install dependencies
-npm run dev        # dev server on http://127.0.0.1:4321
-npm run build      # production build into dist/
-npm run preview    # serve the build locally
+pnpm install       # install dependencies
+pnpm dev           # dev server on http://127.0.0.1:4321
+pnpm build         # production build into dist/
+pnpm preview       # serve the build locally
 ```
 
 Tool versions and tasks are managed by [mise](https://mise.jdx.dev/): see `mise.toml`, and run `mise tasks` to list what is available.
 
-There is no test suite, linter script or type-check script. Validate a change with `npm run build` and the git hooks.
+There is no test suite, linter script or type-check script. Validate a change with `pnpm build` and the git hooks.
 
 ## Layout
 

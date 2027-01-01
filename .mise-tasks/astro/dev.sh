@@ -5,4 +5,4 @@
 
 set -euo pipefail
 
-npx astro dev
+pnpm exec astro dev

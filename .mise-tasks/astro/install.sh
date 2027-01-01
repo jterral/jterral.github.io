@@ -5,4 +5,4 @@
 
 set -euo pipefail
 
-npm install
+pnpm install
