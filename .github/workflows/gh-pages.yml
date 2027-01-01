@@ -4,7 +4,6 @@ on:
   push:
     branches:
       - main
-  workflow_dispatch:
 
 permissions:
   contents: read
@@ -25,8 +24,16 @@ jobs:
           path: .
           node-version: 24
 
-  deploy:
+  release:
     needs: build
+    permissions:
+      contents: write
+    uses: jterral/github-workflows/.github/workflows/release.yml@v1
+    with:
+      versioning: calver
+
+  deploy:
+    needs: release
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -35,12 +42,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
-
-  release:
-    needs: deploy
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
-    permissions:
-      contents: write
-    uses: jterral/github-workflows/.github/workflows/release.yml@v1
-    with:
-      versioning: calver
