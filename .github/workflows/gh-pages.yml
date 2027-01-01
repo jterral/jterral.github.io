@@ -19,10 +19,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: withastro/action@v6
+      - uses: pnpm/setup@v3
         with:
-          path: .
-          node-version: 24
+          cache: true
+          require-lockfile: true
+      - run: pnpm run build
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+          include-hidden-files: true
 
   release:
     needs: build
