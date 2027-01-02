@@ -41,7 +41,7 @@ There is no test suite, linter script or type-check script. Validate a change wi
 - Site content is written in English.
 - Keep client-side JavaScript minimal, and keep pages accessible (semantic HTML, keyboard navigation, light and dark themes, forced colors) and responsive.
 - Commits and pull request titles follow Conventional Commits with a scope, for example `fix(nav): ...`. Use `feat`, `fix`, `chore`, `docs` or `refactor`.
-- Pull request descriptions follow `.github/PULL_REQUEST_TEMPLATE.md`.
+- Pull request descriptions follow `.github/pull_request_template.md`.
 - Never commit secrets or `.env` files.
 
 ## Deployment
